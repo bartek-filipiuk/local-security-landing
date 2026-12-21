@@ -8,7 +8,7 @@ COPY . .
 RUN pnpm build
 
 # Serve: nginx as a non-root user on 8080
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginx:1.30.9-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 8080
